@@ -10,3 +10,6 @@ jobs:
       - run: php -v
       - run: find src config routes database tests -name '*.php' -print0 | xargs -0 -n1 php -l
       - run: php tests/run.php
+      - run: php tests/corporation.php
+      - run: php tests/projection.php
+      - run: php tests/admin.php

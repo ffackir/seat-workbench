@@ -6,7 +6,7 @@ use Illuminate\Http\Request;
 
 final class ApiController
 {
-    public function meta() { return response()->json(['product'=>'eve-workbench-seat','protocol'=>1,'seatMajor'=>5,'version'=>'0.1.0'])->header('Cache-Control','no-store'); }
+    public function meta() { return response()->json(['product'=>'eve-workbench-seat','protocol'=>1,'seatMajor'=>5,'version'=>'0.2.0'])->header('Cache-Control','no-store'); }
     public function account(Request $r,AccountExport $export) { return response()->json($export->export($r->attributes->get('workbench.user'),$r->attributes->get('workbench.token'))); }
     public function snapshots(Request $r,string $id,AccountExport $account,SnapshotExport $snapshots)
     {

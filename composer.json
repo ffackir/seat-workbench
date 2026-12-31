@@ -1,5 +1,5 @@
 {
- "name":"ffackir/seat-workbench","description":"Account-scoped character and client synchronization for EVE Workbench","type":"seat-plugin","license":"GPL-2.0-or-later","version":"0.1.0",
+ "name":"ffackir/seat-workbench","description":"Account-scoped character and client synchronization for EVE Workbench","type":"seat-plugin","license":"GPL-2.0-or-later","version":"0.2.0",
  "require":{"php":"^8.2","eveseat/web":"^5.0","eveseat/eveapi":"^5.0","eveseat/services":"^5.0"},
  "autoload":{"psr-4":{"EveWorkbench\\Seat\\":"src/"}},
  "extra":{"laravel":{"providers":["EveWorkbench\\Seat\\WorkbenchServiceProvider"]}}

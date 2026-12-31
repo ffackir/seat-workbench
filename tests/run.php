@@ -40,13 +40,16 @@ namespace Seat\Web\Models {
 namespace EveWorkbench\Seat\Models {
     final class AccessToken {
         public static array $items=[];public $revoked_at=null;public $last_used_at=null;
-        public function __construct(public int $user_id,public array $scopes,public \Moment $expires_at){}
+        public function __construct(public int $user_id,public array $scopes,public ?\Moment $expires_at){}
         public static function where($key,$hash){return new \Rows(isset(self::$items[$hash])?[self::$items[$hash]]:[]);}
         public function update($v){foreach($v as $k=>$value)$this->$k=$value;}
     }
 }
 namespace Seat\Eveapi\Models\Character {
     final class CharacterAffiliation {public static array $items=[];public static function find($id){return self::$items[$id]??null;}}
+}
+namespace EveWorkbench\Seat\Services {
+    final class TokenCorporationGuard { public function validate($user,$token): void {} }
 }
 namespace Seat\Eveapi\Models\Contacts {
     final class AllianceContact {
@@ -80,6 +83,8 @@ namespace {
     fails(fn()=>$auth->handle(new FakeRequest('invalid'),fn()=>new FakeResponse()),401);
     $t->revoked_at=now();fails(fn()=>$auth->handle(new FakeRequest($plain),fn()=>new FakeResponse()),401);$t->revoked_at=null;
     $t->expires_at=new Moment(time()-1);fails(fn()=>$auth->handle(new FakeRequest($plain),fn()=>new FakeResponse()),401);$t->expires_at=new Moment(time()+3600);
+    $t->expires_at=null;check($auth->handle(new FakeRequest($plain),fn()=>new FakeResponse()) instanceof FakeResponse);
+    check((new AccountExport())->export(User::$users[1],$t)['expiresAt']==='9999-12-31T23:59:59Z');$t->expires_at=new Moment(time()+3600);
     User::$users[1]->active=false;fails(fn()=>$auth->handle(new FakeRequest($plain),fn()=>new FakeResponse()),403);User::$users[1]->active=true;
     $export=new AccountExport();$a=$export->export(User::$users[1],$t);$b=$export->export(User::$users[2],new AccessToken(2,['characters.read'],new Moment(time()+3600)));
     fails(fn()=>$export->export(User::$users[2],$t),403);

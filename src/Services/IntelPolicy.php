@@ -9,7 +9,11 @@ final class IntelPolicy
     {
         $alliance=(int)config('workbench.intel_alliance_id'); if(!$alliance)return false;
         $p=CharacterAffiliation::find($pilotId);
-        if(!$p||!$p->updated_at||$p->updated_at->lt(now()->subHours(config('workbench.affiliation_max_age_hours'))))return false;
+        if(!$p)return false;
+        if(!$p->updated_at||$p->updated_at->lt(now()->subHours(config('workbench.affiliation_max_age_hours')))){
+            try{app(TokenCorporationGuard::class)->corporation($pilotId);$p=CharacterAffiliation::find($pilotId);}catch(\Throwable $e){return false;}
+            if(!$p||!$p->updated_at||$p->updated_at->lt(now()->subHours(config('workbench.affiliation_max_age_hours'))))return false;
+        }
         $corp=(int)config('workbench.intel_corporation_id');
         if(($corp&&(int)$p->corporation_id===$corp)||(int)$p->alliance_id===$alliance)return true;
         // Explicit character contact takes precedence over corporation, then alliance.

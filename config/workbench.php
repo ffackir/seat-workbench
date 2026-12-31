@@ -1,6 +1,6 @@
 <?php
 return [
-    'token_days' => 30,
+    'corporation_check_seconds' => 300,
     'shared_work' => env('WORKBENCH_SHARED_WORK', true),
     // Intel is off until an administrator selects the alliance authority.
     'intel_alliance_id' => (int) env('WORKBENCH_INTEL_ALLIANCE_ID', 0),

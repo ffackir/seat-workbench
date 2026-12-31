@@ -23,7 +23,7 @@ final class AccountExport
         abort_unless((string)$token->user_id===(string)$user->getKey(),403);
         abort_unless(in_array('characters.read',$token->scopes??[],true),403);
         return ['protocol'=>1,'accountId'=>(string)$user->getKey(),'name'=>(string)$user->name,
-            'expiresAt'=>$token->expires_at->utc()->toIso8601ZuluString(),'capabilities'=>$this->capabilities($user,$token),
+            'expiresAt'=>$token->expires_at?->utc()->toIso8601ZuluString()??'9999-12-31T23:59:59Z','capabilities'=>$this->capabilities($user,$token),
             'intelPilotIds'=>in_array('intel.sync',$token->scopes??[],true)?$this->characters($user)->filter(fn($c)=>app(IntelPolicy::class)->allowed((string)$c->character_id))->map(fn($c)=>(string)$c->character_id)->values()->all():[],
             'characters'=>$this->characters($user)->map(fn($c)=>['id'=>(string)$c->character_id,'name'=>$c->name,
                 'corporationId'=>$c->affiliation->corporation_id?(string)$c->affiliation->corporation_id:null,
